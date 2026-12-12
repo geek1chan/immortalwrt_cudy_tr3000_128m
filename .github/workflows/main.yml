@@ -10,8 +10,13 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
+      - name: Checkout diy files only
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            diy.sh
+            tr3000.config
+          sparse-checkout-cone-mode: false
 
       - name: Free disk space
         run: |
