@@ -56,9 +56,10 @@ jobs:
       - name: Check packages
         run: |
           cd openwrt
-          for p in luci-app-passwall luci-app-easytier luci-app-frpc luci-app-mosdns luci-app-ddns \
-                   luci-app-ddns-go luci-app-ttyd luci-app-wifischedule luci-app-upnp luci-app-wol \
-                   luci-app-watchcat luci-app-autoreboot luci-app-natmap luci-app-sqm; do
+          for p in luci-app-passwall luci-app-easytier luci-app-frpc luci-app-mosdns \
+                 luci-app-ddns-go luci-app-ttyd luci-app-wifischedule luci-app-upnp luci-app-wol \
+                 luci-app-watchcat luci-app-autoreboot luci-app-natmap luci-app-sqm \
+                 luci-app-turboacc luci-app-diskman luci-app-samba4 luci-app-autotimeset; do
             grep -q "^CONFIG_PACKAGE_${p}=y" .config && echo "OK      $p" || echo "MISSING $p"
           done
           grep -E "passwall_INCLUDE|DEVICE_cudy" .config || true
